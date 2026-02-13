@@ -1,0 +1,9 @@
+{
+  "name": "price-drop-demo",
+  "version": "1.0.0",
+  "description": "CSP-strict demo page",
+  "scripts": {
+    "dev": "npx serve . -p 8080",
+    "start": "npx serve . -p 8080"
+  }
+}

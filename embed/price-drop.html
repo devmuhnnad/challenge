@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Price Drop Notifier - Embed</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div id="widget-container"></div>
+  <script src="http://localhost:3000/assets/price-drop-widget.min.js"></script>
+  <script>
+    // Parse query parameters
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name') || '';
+    const price = params.get('price') || '';
+    const url = params.get('url') || '';
+    const subscribed = params.get('subscribed') === 'true';
+    
+    // Create and configure widget
+    const widget = document.createElement('price-drop-widget');
+    widget.setAttribute('product-name', name);
+    widget.setAttribute('product-price', price);
+    widget.setAttribute('product-url', url);
+    widget.setAttribute('api-url', 'http://localhost:3000');
+    
+    if (subscribed) {
+      widget.setAttribute('already-subscribed', 'true');
+    }
+    
+    // Insert into container
+    document.getElementById('widget-container').appendChild(widget);
+  </script>
+</body>
+</html>

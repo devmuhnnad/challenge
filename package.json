@@ -1,0 +1,20 @@
+{
+  "name": "price-drop-notifier",
+  "version": "1.0.0",
+  "description": "Embeddable price drop notification widget with userscript and Express backend",
+  "private": true,
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "dev": "npm run dev --workspaces --if-present",
+    "start": "npm start --workspace=server"
+  },
+  "workspaces": [
+    "widget",
+    "server",
+    "userscript",
+    "demo"
+  ],
+  "keywords": ["widget", "price-drop", "userscript", "embed"],
+  "author": "",
+  "license": "MIT"
+}
